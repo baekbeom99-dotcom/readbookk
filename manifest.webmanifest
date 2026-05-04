@@ -1,0 +1,17 @@
+{
+  "name": "그림책 읽어주는 앱",
+  "short_name": "그림책 리더",
+  "description": "스캔한 그림책을 문장별로 읽어주는 모바일 리더",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f8f4ec",
+  "theme_color": "#f8f4ec",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23197a6a'/%3E%3Cpath d='M48 55c22-10 37-6 48 5 11-11 26-15 48-5v88c-22-10-37-6-48 5-11-11-26-15-48-5V55Z' fill='%23fff8e8'/%3E%3Cpath d='M96 60v88' stroke='%23e1a33b' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

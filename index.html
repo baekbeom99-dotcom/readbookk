@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4ec">
+  <meta name="description" content="스캔한 그림책 페이지를 올리고 문장별로 읽어주는 모바일 그림책 리더">
+  <title>그림책 읽어주는 앱</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="top-panel">
+      <div>
+        <p class="eyebrow">모바일 그림책 리더</p>
+        <h1>스캔본을 올리면 문장별로 읽어줘요</h1>
+      </div>
+      <button class="icon-button" id="clearLibrary" type="button" aria-label="책장 비우기" title="책장 비우기">
+        <span aria-hidden="true">×</span>
+      </button>
+    </section>
+
+    <section class="upload-panel" aria-label="그림책 사진 업로드">
+      <label class="upload-drop" for="imageInput">
+        <input id="imageInput" type="file" accept="image/*" multiple>
+        <span class="upload-icon" aria-hidden="true">+</span>
+        <span class="upload-title">그림책 스캔 사진 올리기</span>
+        <span class="upload-copy">여러 장을 한 번에 선택할 수 있어요</span>
+      </label>
+
+      <div class="upload-settings">
+        <div>
+          <span class="field-label">새 사진 기본 형식</span>
+          <div class="segmented" role="group" aria-label="페이지 형식">
+            <button class="seg-button active" type="button" data-default-layout="single">한 페이지</button>
+            <button class="seg-button" type="button" data-default-layout="double">두 페이지</button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input id="autoReadToggle" type="checkbox" checked>
+          <span>문장을 터치하면 바로 읽기</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="reader-panel" aria-live="polite">
+      <div class="reader-toolbar">
+        <div>
+          <p class="reader-kicker" id="pageCounter">0 / 0</p>
+          <h2 id="pageTitle">사진을 올려 주세요</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button class="tool-button" id="prevPage" type="button" aria-label="이전 사진" title="이전 사진">‹</button>
+          <button class="tool-button" id="nextPage" type="button" aria-label="다음 사진" title="다음 사진">›</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div class="empty-state" id="emptyState">
+          <strong>첫 사진을 올리면 여기에서 읽기를 시작합니다</strong>
+          <span>OCR이 끝나면 문장 영역이 사진 위에 표시돼요.</span>
+        </div>
+        <div class="stage-track" id="stageTrack"></div>
+      </div>
+
+      <div class="page-controls hidden" id="pageControls">
+        <div class="segmented compact" role="group" aria-label="현재 사진 페이지 형식">
+          <button class="seg-button" type="button" data-current-layout="single">한 페이지</button>
+          <button class="seg-button" type="button" data-current-layout="double">두 페이지</button>
+        </div>
+        <button class="secondary-button" id="rerunOcr" type="button">텍스트 다시 찾기</button>
+      </div>
+    </section>
+
+    <section class="text-panel">
+      <div class="text-head">
+        <div>
+          <p class="reader-kicker">읽기 목록</p>
+          <h2>왼쪽 위부터 차례대로</h2>
+        </div>
+        <button class="secondary-button" id="readAll" type="button">전체 읽기</button>
+      </div>
+
+      <ol class="sentence-list" id="sentenceList"></ol>
+    </section>
+
+    <section class="settings-panel">
+      <label>
+        <span class="field-label">읽기 속도</span>
+        <input id="rateInput" type="range" min="0.7" max="1.25" step="0.05" value="0.95">
+      </label>
+      <label>
+        <span class="field-label">목소리</span>
+        <select id="voiceSelect"></select>
+      </label>
+    </section>
+
+    <section class="note-panel">
+      <h2>제가 보완해서 넣은 부분</h2>
+      <p>브라우저 안에서 사진과 OCR 결과를 처리해서 서버 업로드 없이 쓸 수 있게 만들었습니다. PWA 파일도 함께 넣어 모바일 홈 화면에 설치하기 좋고, OCR이 틀릴 수 있어 페이지 형식 변경과 다시 찾기 버튼을 넣었습니다.</p>
+    </section>
+  </main>
+</body>
+</html>
